@@ -1,0 +1,192 @@
+<div class="signup-container">
+  <!-- Toast Notification (unchanged logic) -->
+  <div *ngIf="showToast" class="toast toast-{{toastType}}">
+    {{ toastMessage }}
+    <button class="toast-close" (click)="showToast = false">×</button>
+  </div>
+  
+  <div class="card">
+    <!-- Step 1: Company Signup Form (unchanged *ngIf logic) -->
+    <div *ngIf="currentStep === 1" class="step-container">
+      <h2 class="card-title">Sign Up as a Company</h2>
+
+      <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="signup-form">
+        <!-- Arabic Name (unchanged form control logic) -->
+        <div class="form-group">
+          <div class="label-wrapper">
+            <label for="nameArabic">Company Arabic Name *</label>
+            <span class="input-hint">Arabic characters only</span>
+          </div>
+          <input
+            type="text"
+            id="nameArabic"
+            formControlName="nameArabic"
+            placeholder="اسم الشركة بالعربية"
+            class="form-control"
+            [class.is-invalid]="nameArabic.invalid && (nameArabic.dirty || nameArabic.touched)"
+            dir="rtl">
+          <div *ngIf="nameArabic.invalid && (nameArabic.dirty || nameArabic.touched)" class="error-message">
+            <div *ngIf="nameArabic.errors?.['required']">Arabic name is required</div>
+            <div *ngIf="nameArabic.errors?.['arabicText']">Please enter text in Arabic</div>
+          </div>
+        </div>
+
+        <!-- English Name (unchanged form control logic) -->
+        <div class="form-group">
+          <div class="label-wrapper">
+            <label for="nameEnglish">Company English Name *</label>
+            <span class="input-hint">As registered officially</span>
+          </div>
+          <input
+            type="text"
+            id="nameEnglish"
+            formControlName="nameEnglish"
+            placeholder="Company Name in English"
+            class="form-control"
+            [class.is-invalid]="nameEnglish.invalid && (nameEnglish.dirty || nameEnglish.touched)">
+          <div *ngIf="nameEnglish.invalid && (nameEnglish.dirty || nameEnglish.touched)" class="error-message">
+            <div *ngIf="nameEnglish.errors?.['required']">English name is required</div>
+          </div>
+        </div>
+
+        <!-- Email (unchanged form control logic) -->
+        <div class="form-group">
+          <div class="label-wrapper">
+            <label for="email">Email Address *</label>
+            <span class="input-hint">Company email preferred</span>
+          </div>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            placeholder="company@example.com"
+            class="form-control"
+            [class.is-invalid]="email?.invalid && (email?.dirty || email?.touched)">
+          <div *ngIf="email?.invalid && (email?.dirty || email?.touched)" class="error-message">
+            <div *ngIf="email?.errors?.['required']">Email is required</div>
+            <div *ngIf="email?.errors?.['email']">Please enter a valid email address</div>
+          </div>
+        </div>
+
+        <!-- PhoneNumber (unchanged form control logic) -->
+        <div class="form-group">
+          <label for="phoneNumber">Phone Number</label>
+          <div class="input-with-hint">
+            <input
+              type="tel"
+              id="phoneNumber"
+              formControlName="phoneNumber"
+              placeholder="+966XXXXXXXXX"
+              class="form-control">
+            <span class="input-hint">Include country code</span>
+          </div>
+        </div>
+
+        <!-- WebsiteUrl (unchanged form control logic) -->
+        <div class="form-group">
+          <label for="websiteUrl">Website URL</label>
+          <div class="input-with-hint">
+            <input
+              type="url"
+              id="websiteUrl"
+              formControlName="websiteUrl"
+              placeholder="https://www.example.com"
+              class="form-control">
+            <span class="input-hint">Start with http:// or https://</span>
+          </div>
+        </div>
+
+        <!-- Submit Button (unchanged logic) -->
+        <div class="form-actions">
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="signupForm.invalid || isLoading">
+            <span *ngIf="!isLoading">Continue to Logo Upload</span>
+            <span *ngIf="isLoading" class="loading-indicator">
+              <span class="spinner"></span>Processing...
+            </span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Step 2: Logo Upload (unchanged *ngIf logic) -->
+    <div *ngIf="currentStep === 2" class="step-container">
+      <div class="step-header">
+        <h2 class="card-title">Upload Company Logo (Optional)</h2>
+        <div class="step-indicator">
+          <span class="step-number">Step 2 of 2</span>
+        </div>
+      </div>
+
+      <form [formGroup]="logoForm" class="logo-form">
+        <div class="form-group">
+          <label for="logoFile" class="file-upload-label">
+            <span>Upload Company Logo</span>
+            <span class="file-upload-hint">PNG, JPG up to 2MB</span>
+          </label>
+          <div class="file-input-wrapper">
+            <input
+              type="file"
+              id="logoFile"
+              (change)="onFileSelected($event)"
+              accept="image/*"
+              class="form-control"
+            />
+          </div>
+        </div>
+
+        <!-- Logo Preview (unchanged logic) -->
+        <div *ngIf="logoPreview" class="logo-preview-section">
+          <h4 class="preview-title">Logo Preview:</h4>
+          <div class="logo-preview-container">
+            <div class="preview-image-wrapper">
+              <img [src]="logoPreview" alt="Logo Preview" class="logo-preview-image" />
+            </div>
+            <button
+              type="button"
+              class="btn btn-danger btn-sm remove-logo-btn"
+              (click)="removeSelectedFile()"
+              [disabled]="isLoading">
+              Remove
+            </button>
+          </div>
+        </div>
+
+        <!-- Action Buttons (unchanged logic) -->
+        <div class="action-buttons">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="goBackToStep1()"
+            [disabled]="isLoading">
+            Back
+          </button>
+
+          <div class="primary-actions">
+            <button
+              *ngIf="selectedFile && !uploadedLogoPath"
+              type="button"
+              class="btn btn-primary"
+              (click)="uploadLogo()"
+              [disabled]="isLoading">
+              <span *ngIf="!isLoading">Upload Logo</span>
+              <span *ngIf="isLoading" class="loading-indicator">
+                <span class="spinner"></span>Uploading...
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-skip"
+              (click)="skipLogoUpload()"
+              [disabled]="isLoading">
+              Skip Logo Upload
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

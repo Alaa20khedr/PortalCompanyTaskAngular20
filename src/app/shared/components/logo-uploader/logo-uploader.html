@@ -1,0 +1,24 @@
+<div class="logo-upload-container">
+  <div class="logo-preview" *ngIf="preview; else uploadTemplate">
+    <img [src]="preview" alt="Company Logo Preview">
+    <label class="change-logo-btn">
+      Change Logo
+      <input 
+        type="file" 
+        accept="image/*"
+        (change)="onFileChange($event)"
+        style="display: none;">
+    </label>
+  </div>
+
+  <ng-template #uploadTemplate>
+    <label class="upload-logo-btn">
+      Upload Company Logo
+      <input 
+        type="file" 
+        accept="image/*"
+        (change)="onFileChange($event)"
+        style="display: none;">
+    </label>
+  </ng-template>
+</div>

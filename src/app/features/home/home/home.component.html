@@ -1,0 +1,102 @@
+<div class="home-container">
+  <header class="header">
+    <div class="logo-container">
+      <img [src]="logoPath" alt="Company Logo" class="logo">
+    </div>
+    <div class="company-info">
+      <span class="company-name">{{ currentCompany?.nameEnglish || currentCompany?.nameArabic }}</span>
+      <span class="company-email">{{ currentCompany?.email }}</span>
+    </div>
+    <div class="company-actions">
+      <button class="notification-btn" (click)="showNotifications = !showNotifications">
+        <i class="fas fa-bell"></i>
+        <span *ngIf="unreadCount" class="badge">{{ unreadCount }}</span>
+      </button>
+      <button (click)="logout()" class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </header>
+
+  <button class="logout-btn" (click)="SendHi()">Hi</button>
+
+  <div class="notification-panel" *ngIf="showNotifications">
+    <div class="notification-header">
+      <h3>Notifications</h3>
+      <button class="close-btn" (click)="showNotifications = false">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="notification-list">
+      <div *ngFor="let notification of notifications"
+           class="notification-item"
+           [class.unread]="!notification.read"
+           (click)="markAsRead(notification.id)">
+        <div class="notification-content">{{ notification.message }}</div>
+        <div class="notification-time">Just now</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-content">
+    <div class="welcome-section">
+      <h1>Welcome back, {{ companyName }}!</h1>
+      <p class="last-login">Last login: {{ lastLogin }}</p>
+      <div class="company-details" *ngIf="currentCompany">
+        <p><strong>Company ID:</strong> {{ currentCompany.id || 'N/A' }}</p>
+        <p><strong>Role:</strong> {{ currentCompany.nameEnglish || 'Company' }}</p>
+        <p><strong>Status:</strong> {{ currentCompany.isVerified ? 'Active' : 'Inactive' }}</p>
+      </div>
+    </div>
+
+    <div class="dashboard-cards">
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-companys"></i>
+        </div>
+        <h3>Employees</h3>
+        <p class="count">24</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-project-diagram"></i>
+        </div>
+        <h3>Projects</h3>
+        <p class="count">8</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-tasks"></i>
+        </div>
+        <h3>Tasks</h3>
+        <p class="count">15</p>
+      </div>
+    </div>
+
+    <div class="recent-activity">
+      <h2>Recent Activity</h2>
+      <div class="activity-list">
+        <div class="activity-item">
+          <div class="activity-icon">
+            <i class="fas fa-file-alt"></i>
+          </div>
+          <div class="activity-content">
+            <p>New project "Website Redesign" created</p>
+            <span class="activity-time">2 hours ago</span>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon">
+            <i class="fas fa-company-plus"></i>
+          </div>
+          <div class="activity-content">
+            <p>New employee "John Doe" joined</p>
+            <span class="activity-time">1 day ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
